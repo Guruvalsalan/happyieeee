@@ -1,0 +1,323 @@
+/* Inheriting Theme & Adding Puzzle Styles */
+:root {
+    --bg-gradient-start: #0f051d;
+    --bg-gradient-end: #2d0b2e;
+    --primary-color: #ff6b8b;
+    --secondary-color: #e5a9a9;
+    --gold-glow: rgba(255, 223, 169, 0.4);
+    --primary-glow: rgba(255, 107, 139, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #f0c1c1;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Montserrat', Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Canvas */
+#puzzle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Typography Utilities */
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+.italic {
+    font-style: italic;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Welcome Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 5, 29, 0.96);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.welcome-card {
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.welcome-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #ffffff, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-card p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.heart-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+.btn {
+    background: linear-gradient(45deg, var(--primary-color), #ff8ea6);
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 139, 0.6);
+}
+
+/* Main Container Layout */
+.main-container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.puzzle-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+}
+
+.puzzle-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* 3x3 Puzzle Board */
+#puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 15px;
+    margin-bottom: 25px;
+    transition: box-shadow 0.8s ease, border-color 0.8s ease;
+}
+
+#puzzle-board.solved-board {
+    border-color: rgba(255, 223, 169, 0.5);
+    box-shadow: 0 0 35px var(--gold-glow);
+}
+
+/* Interactive Puzzle Tiles (Cards) */
+.tile {
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+.tile-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    border-radius: 10px;
+}
+
+/* Tile Selection Glow */
+.tile.selected .tile-inner {
+    box-shadow: 0 0 15px 5px var(--primary-color);
+    transform: scale(0.95);
+}
+
+/* Correct Spot Glow (Subtle) */
+.tile.correct-spot:not(.selected) .tile-inner {
+    box-shadow: 0 0 8px rgba(255, 223, 169, 0.4);
+}
+
+/* Card Faces */
+.tile-front, .tile-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Front Face: The Image Slice (Initially Hidden/Rotated) */
+.tile-front {
+    background-size: 300% 300%;
+    transform: rotateY(180deg);
+}
+
+/* Back Face: Card Deck Pattern + Number */
+.tile-back {
+    background: linear-gradient(135deg, #1b0a31 0%, #3e1240 100%);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+    color: var(--secondary-color);
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-family: var(--font-serif);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* Hover effect on cards */
+.tile:hover .tile-inner {
+    transform: translateY(-2px);
+}
+
+/* Flipped State (solved or developer skip) */
+.tile.flipped .tile-inner {
+    transform: rotateY(180deg);
+}
+
+.tile.flipped {
+    cursor: default;
+}
+
+.tile.flipped:hover .tile-inner {
+    transform: rotateY(180deg); /* Disable elevation on hover once solved */
+}
+
+/* Footer & Status Messages */
+.puzzle-footer {
+    text-align: center;
+}
+
+.status-msg {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    transition: color 0.5s ease;
+}
+
+.status-msg.success {
+    color: #ffdfa9;
+    text-shadow: 0 0 10px var(--gold-glow);
+    font-size: 1.3rem;
+    font-weight: 600;
+    animation: rainbowGlow 6s infinite alternate;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes rainbowGlow {
+    0% { color: #ff6b8b; }
+    50% { color: #e5a9a9; }
+    100% { color: #ffdfa9; }
+}
+
+/* Responsiveness adjustments for smaller mobile screens */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    #puzzle-board {
+        gap: 8px;
+        padding: 10px;
+    }
+    .tile-back {
+        font-size: 1.6rem;
+    }
+    .puzzle-desc {
+        font-size: 0.8rem;
+    }
+}

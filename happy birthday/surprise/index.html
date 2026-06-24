@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A secret puzzle surprise.">
+    <title>A Secret Surprise</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Music Element for Surprise -->
+    <audio id="surprise-music" loop>
+        <source src="../music/surprise_song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Celebration Canvas -->
+    <canvas id="puzzle-canvas"></canvas>
+
+    <!-- Welcome Overlay to get audio context permission -->
+    <div id="welcome-overlay" class="overlay">
+        <div class="welcome-card glass-panel">
+            <div class="heart-icon">🗝️</div>
+            <h1 class="font-serif">The Secret Chamber</h1>
+            <p class="font-sans">You found the hidden page! I have locked a special surprise here for you. Solve the puzzle to reveal it.</p>
+            <button id="unlock-btn" class="btn font-sans">Unlock Puzzle</button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+        <header class="puzzle-header">
+            <h1 id="puzzle-title" class="font-serif main-title">Rebuild the Surprise</h1>
+            <p class="puzzle-desc font-sans">Click two cards to swap them. Put them in order from 1 to 9 (left to right, top to bottom) to reveal your gift.</p>
+        </header>
+
+        <!-- Puzzle Grid Board -->
+        <div id="puzzle-board" class="glass-panel">
+            <!-- 9 tiles will be dynamically rendered here by JS -->
+        </div>
+
+        <footer class="puzzle-footer">
+            <div id="puzzle-status" class="status-msg font-serif italic">Find the order...</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

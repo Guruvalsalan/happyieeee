@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A special birthday countdown and celebration page for my love.">
+    <title>Happy Birthday, My Love!</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Music Element -->
+    <audio id="bg-music" loop>
+        <source src="music/birthday_song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Canvas for Confetti and Heart Animations -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- 1. Welcome Screen (Audio Permission Bypasser) -->
+    <div id="welcome-screen" class="overlay">
+        <div class="welcome-card glass-panel">
+            <div class="heart-icon">💖</div>
+            <h1 class="font-serif">A Special Surprise Awaits...</h1>
+            <p class="font-sans">I have built something special for you. Let's begin the countdown to your special day.</p>
+            <button id="start-btn" class="btn font-sans">Begin Experience</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- 2. Countdown Screen -->
+        <section id="countdown-section" class="active">
+            <h1 id="countdown-title" class="font-serif main-title">Countdown for the Special Day</h1>
+            <div class="timer-container">
+                <div class="timer-card glass-panel">
+                    <span id="days" class="timer-num">00</span>
+                    <span class="timer-label">Days</span>
+                </div>
+                <div class="timer-card glass-panel">
+                    <span id="hours" class="timer-num">00</span>
+                    <span class="timer-label">Hours</span>
+                </div>
+                <div class="timer-card glass-panel">
+                    <span id="minutes" class="timer-num">00</span>
+                    <span class="timer-label">Mins</span>
+                </div>
+                <div class="timer-card glass-panel">
+                    <span id="seconds" class="timer-num">00</span>
+                    <span class="timer-label">Secs</span>
+                </div>
+            </div>
+            <p class="romantic-message font-serif italic">Every second closer to celebrating you...</p>
+        </section>
+
+        <!-- 3. Birthday Celebration Screen -->
+        <section id="celebration-section">
+            <div class="celebration-header">
+                <h1 class="font-serif birthday-greet glow-text">Happy Birthday, My Love! 💖</h1>
+                <p class="font-serif subtitle-greet">You mean the absolute world to me.</p>
+            </div>
+
+            <!-- Slideshow Container -->
+            <div id="slideshow-container" class="glass-panel">
+                <!-- Slides will be inserted dynamically by JS -->
+                <div class="slideshow-track">
+                    <div class="slide active">
+                        <img src="images/photo1.jpg" alt="Our Memory 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800';">
+                        <div class="slide-caption font-serif">Every moment with you is a treasure...</div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo2.jpg" alt="Our Memory 2" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=800';">
+                        <div class="slide-caption font-serif">Your smile makes my heart melt...</div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo3.jpg" alt="Our Memory 3" onerror="this.src='https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&q=80&w=800';">
+                        <div class="slide-caption font-serif">Here is to all the adventures ahead...</div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo4.jpg" alt="Our Memory 4" onerror="this.src='https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&q=80&w=800';">
+                        <div class="slide-caption font-serif">Thank you for being you...</div>
+                    </div>
+                </div>
+                <div class="slideshow-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Video Container (Initially hidden, shown after slideshow) -->
+            <div id="video-container" class="glass-panel hide-initially">
+                <h2 class="font-serif video-title">kollavoooooo ,ithina video choiche</h2>
+                <div class="video-wrapper">
+                    <video id="birthday-video" controls>
+                        <source src="videos/birthday_video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Main Javascript File -->
+    <script src="script.js"></script>
+</body>
+</html>
